@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/h1n054ur/karmafeed/discussions
+    about: Ask questions about setting up or using Karmafeed.
+  - name: Karmafeed docs
+    url: https://karmafeed.app/docs/
+    about: Find setup guides, reference material and troubleshooting steps.
+  - name: Private vulnerability reporting
+    url: https://github.com/h1n054ur/karmafeed/security/advisories/new
+    about: Report a security vulnerability privately.

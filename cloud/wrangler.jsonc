@@ -1,0 +1,64 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "karmafeed",
+  "main": "./src/index.ts",
+  "compatibility_date": "2026-09-21",
+  "workers_dev": false,
+  // The public API: Discord interactions and events, and /admin.
+  "routes": [{ "pattern": "api.karmafeed.app", "custom_domain": true }],
+  "observability": { "enabled": true, "logs": { "invocation_logs": true } },
+  "upload_source_maps": true,
+  // The text-post renderer's bundled Noto Sans (src/render/fonts), imported as ArrayBuffers.
+  "rules": [{ "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true }],
+
+  "vars": {
+    // Not secret: the Discord application's id and the public key that checks interaction signatures
+    // (Developer Portal → General Information, or GET /admin/discord/application).
+    "DISCORD_APPLICATION_ID": "847848941789904906",
+    "DISCORD_PUBLIC_KEY": "4bd04c071eb47ed97abfbd04d0395d79b4f4b8dde7ab832a90b1d103727f954a"
+  },
+
+  // Servers, feeds, channel webhooks (sealed), subreddits and their polling bundles, and the seen/sent ledgers.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "karmafeed",
+      "database_id": "4afdc841-3821-4cea-a685-78f1e3dc73c9",
+      "migrations_dir": "./migrations"
+    }
+  ],
+
+  // Work a slash command defers (/feed add, /feed preview) and repairs of re-added servers; never Reddit or Discord
+  // payloads. After max_retries a job moves to the dead-letter queue, which has no consumer: kept for inspection.
+  "queues": {
+    "producers": [{ "binding": "WORK", "queue": "karmafeed-work" }],
+    "consumers": [
+      {
+        "queue": "karmafeed-work",
+        "max_batch_size": 5,
+        "max_batch_timeout": 2,
+        "max_retries": 8,
+        "dead_letter_queue": "karmafeed-work-dlq"
+      }
+    ]
+  },
+
+  // One Durable Object per Discord server: posts its feeds in order and paced (GitNotify's GuildDO pattern).
+  "durable_objects": {
+    "bindings": [
+      { "name": "GUILD_DO", "class_name": "GuildDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["GuildDO"] },
+    { "tag": "v2", "new_sqlite_classes": ["RedditFetch"] },
+    // Reddit ended RSS (2026-11-13), so the regional fetchers have nothing left to fetch.
+    { "tag": "v3", "deleted_classes": ["RedditFetch"] }
+  ],
+
+  // /feed add and /feed preview per server and person (a friendly reply when exceeded), as in GitNotify.
+  "ratelimits": [{ "name": "RL_COMMANDS", "namespace_id": "3002", "simple": { "limit": 5, "period": 60 } }],
+
+  // Every minute: one bundled RSS poll. Daily: purge the seen/sent ledgers, and check which servers removed the bot.
+  "triggers": { "crons": ["* * * * *", "23 3 * * *"] }
+}

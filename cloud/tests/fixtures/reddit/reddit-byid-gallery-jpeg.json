@@ -1,0 +1,227 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": null,
+    "dist": 1,
+    "modhash": "",
+    "geo_filter": "",
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "approved_at_utc": null,
+          "subreddit": "aww",
+          "selftext": "",
+          "author_fullname": "t2_example",
+          "saved": false,
+          "mod_reason_title": null,
+          "gilded": 0,
+          "clicked": false,
+          "is_gallery": true,
+          "title": "A Pile of Plushies",
+          "link_flair_richtext": [],
+          "subreddit_name_prefixed": "r/aww",
+          "hidden": false,
+          "pwls": 6,
+          "link_flair_css_class": "lc",
+          "downs": 0,
+          "thumbnail_height": 140,
+          "top_awarded_type": null,
+          "hide_score": true,
+          "media_metadata": {
+            "kwj4l6a23k5i1": {
+              "status": "valid",
+              "e": "Image",
+              "m": "image/jpeg",
+              "p": [
+                {
+                  "y": 114,
+                  "x": 108,
+                  "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=108&crop=smart&auto=webp&s=7fbcdcce3615ca3cadfd2f11454f56a2dd01b2dd"
+                },
+                {
+                  "y": 229,
+                  "x": 216,
+                  "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=216&crop=smart&auto=webp&s=e56f6dcd6163db0722eece39bdc52b611438b033"
+                },
+                {
+                  "y": 340,
+                  "x": 320,
+                  "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=320&crop=smart&auto=webp&s=79376374de57528a015dba86ea2586aaf48819ff"
+                },
+                {
+                  "y": 680,
+                  "x": 640,
+                  "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=640&crop=smart&auto=webp&s=7b9ddc73960d4b9c03d0748e88467e219e5d4a6e"
+                },
+                {
+                  "y": 1020,
+                  "x": 960,
+                  "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=960&crop=smart&auto=webp&s=9cbdb8ecb571d4db051b68e7b32e833392604742"
+                },
+                {
+                  "y": 1147,
+                  "x": 1080,
+                  "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=1080&crop=smart&auto=webp&s=bced952c93927ed703edae56044648c4645ee30f"
+                }
+              ],
+              "s": {
+                "y": 1222,
+                "x": 1150,
+                "u": "https://preview.redd.it/kwj4l6a23k5i1.jpeg?width=1150&format=pjpg&auto=webp&s=e4140bb09d71f6539760a61879853c8f01bd22f6"
+              },
+              "id": "kwj4l6a23k5i1"
+            },
+            "v77st5a23k5i1": {
+              "status": "valid",
+              "e": "Image",
+              "m": "image/jpeg",
+              "p": [
+                {
+                  "y": 114,
+                  "x": 108,
+                  "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=108&crop=smart&auto=webp&s=b0b10dedd33f96732454e7ef4eba4a69a71a6a31"
+                },
+                {
+                  "y": 229,
+                  "x": 216,
+                  "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=216&crop=smart&auto=webp&s=ae4134246b3cfe806636b51251bd5c9fadf4daf5"
+                },
+                {
+                  "y": 339,
+                  "x": 320,
+                  "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=320&crop=smart&auto=webp&s=d7e893c648d500a0d576f214a9e567c206f6ef8c"
+                },
+                {
+                  "y": 678,
+                  "x": 640,
+                  "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=640&crop=smart&auto=webp&s=60e72b8b4b58f8938311710ca6da45b6a1841a17"
+                },
+                {
+                  "y": 1018,
+                  "x": 960,
+                  "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=960&crop=smart&auto=webp&s=e30262ccd539fca1e328e0195f9dbca80d4a220b"
+                },
+                {
+                  "y": 1145,
+                  "x": 1080,
+                  "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=1080&crop=smart&auto=webp&s=3d8ffd7c8458579b73b1578c6043ff956466e2f1"
+                }
+              ],
+              "s": {
+                "y": 1225,
+                "x": 1155,
+                "u": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=1155&format=pjpg&auto=webp&s=6de25b5dcd21f40e4784585e80af0639d8c411ff"
+              },
+              "id": "v77st5a23k5i1"
+            }
+          },
+          "name": "t3_1ycq168",
+          "quarantine": false,
+          "link_flair_text_color": null,
+          "upvote_ratio": 1.0,
+          "author_flair_background_color": null,
+          "ups": 3,
+          "domain": "old.reddit.com",
+          "media_embed": {},
+          "thumbnail_width": 140,
+          "author_flair_template_id": null,
+          "is_original_content": true,
+          "user_reports": [],
+          "secure_media": null,
+          "is_reddit_media_domain": false,
+          "is_meta": false,
+          "category": null,
+          "secure_media_embed": {},
+          "gallery_data": {
+            "items": [
+              {
+                "media_id": "v77st5a23k5i1",
+                "is_deleted": false,
+                "id": 1112133567
+              },
+              {
+                "media_id": "kwj4l6a23k5i1",
+                "is_deleted": false,
+                "id": 1112133568
+              }
+            ]
+          },
+          "link_flair_text": null,
+          "can_mod_post": false,
+          "score": 3,
+          "approved_by": null,
+          "is_created_from_ads_ui": false,
+          "author_premium": false,
+          "thumbnail": "https://preview.redd.it/v77st5a23k5i1.jpeg?width=140&height=140&crop=1:1,smart&auto=webp&s=fe007aa44f516a72556fd27e19ff6f8b691d91a7",
+          "edited": false,
+          "author_flair_css_class": null,
+          "author_flair_richtext": [],
+          "gildings": {},
+          "content_categories": null,
+          "is_self": false,
+          "subreddit_type": "public",
+          "created": 1796395819.0,
+          "link_flair_type": "text",
+          "wls": 6,
+          "removed_by_category": null,
+          "banned_by": null,
+          "author_flair_type": "text",
+          "total_awards_received": 0,
+          "allow_live_comments": false,
+          "selftext_html": null,
+          "likes": null,
+          "suggested_sort": null,
+          "banned_at_utc": null,
+          "url_overridden_by_dest": "https://www.reddit.com/gallery/1ycq168",
+          "view_count": null,
+          "archived": false,
+          "no_follow": false,
+          "is_crosspostable": false,
+          "pinned": false,
+          "over_18": false,
+          "all_awardings": [],
+          "awarders": [],
+          "media_only": false,
+          "can_gild": false,
+          "spoiler": false,
+          "locked": false,
+          "author_flair_text": null,
+          "treatment_tags": [],
+          "visited": false,
+          "removed_by": null,
+          "mod_note": null,
+          "distinguished": null,
+          "subreddit_id": "t5_2qh1o",
+          "author_is_blocked": false,
+          "mod_reason_by": null,
+          "num_reports": null,
+          "removal_reason": null,
+          "link_flair_background_color": null,
+          "id": "1ycq168",
+          "is_robot_indexable": true,
+          "report_reasons": null,
+          "author": "user73",
+          "discussion_type": null,
+          "num_comments": 0,
+          "send_replies": true,
+          "whitelist_status": "all_ads",
+          "contest_mode": false,
+          "mod_reports": [],
+          "author_patreon_flair": false,
+          "author_flair_text_color": null,
+          "permalink": "/r/aww/comments/1ycq168/a_pile_of_plushies/",
+          "parent_whitelist_status": "all_ads",
+          "stickied": false,
+          "url": "https://www.reddit.com/gallery/1ycq168",
+          "subreddit_subscribers": 37924388,
+          "created_utc": 1796395819.0,
+          "num_crossposts": 0,
+          "media": null,
+          "is_video": false
+        }
+      }
+    ],
+    "before": null
+  }
+}

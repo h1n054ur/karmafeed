@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Karmafeed: how a post reaches Discord",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1120,
+      660
+    ]
+  },
+  "components": [
+    {
+      "id": "commands",
+      "type": "external",
+      "label": "Discord",
+      "sublabel": "/feed commands",
+      "brand": "discord",
+      "pos": [
+        40,
+        90
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "interactions",
+      "type": "security",
+      "label": "Interactions",
+      "sublabel": "signature checked",
+      "pos": [
+        330,
+        90
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Queue",
+      "sublabel": "add, preview, repair",
+      "pos": [
+        620,
+        90
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "cron",
+      "type": "external",
+      "label": "Cron",
+      "sublabel": "every minute",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "poll",
+      "type": "backend",
+      "label": "Poll",
+      "sublabel": "due bundles",
+      "pos": [
+        330,
+        300
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "guild",
+      "type": "backend",
+      "label": "GuildDO",
+      "sublabel": "one per server",
+      "pos": [
+        620,
+        300
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "channels",
+      "type": "frontend",
+      "label": "Discord channels",
+      "sublabel": "webhook as r/sub",
+      "brand": "discord",
+      "pos": [
+        910,
+        300
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "arctic",
+      "type": "external",
+      "label": "Arctic Shift",
+      "sublabel": "fallback archive",
+      "pos": [
+        40,
+        510
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "fetch",
+      "type": "cloud",
+      "label": "Fetch service",
+      "sublabel": "behind Access",
+      "pos": [
+        330,
+        510
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "reddit",
+      "type": "external",
+      "label": "Reddit",
+      "sublabel": "old.reddit.com JSON",
+      "pos": [
+        620,
+        510
+      ],
+      "size": [
+        170,
+        68
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "database",
+      "label": "D1",
+      "sublabel": "bundles, rates, ledgers",
+      "pos": [
+        910,
+        90
+      ],
+      "size": [
+        170,
+        68
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "cmd-to-int",
+      "from": "commands",
+      "to": "interactions",
+      "label": "interaction"
+    },
+    {
+      "id": "int-to-queue",
+      "from": "interactions",
+      "to": "queue",
+      "label": "slow work"
+    },
+    {
+      "id": "cron-to-poll",
+      "from": "cron",
+      "to": "poll",
+      "label": "tick"
+    },
+    {
+      "id": "poll-to-guild",
+      "from": "poll",
+      "to": "guild",
+      "label": "new posts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guild-to-channels",
+      "from": "guild",
+      "to": "channels",
+      "label": "upload",
+      "variant": "emphasis"
+    },
+    {
+      "id": "poll-to-fetch",
+      "from": "poll",
+      "to": "fetch",
+      "label": "one per bundle",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        415,
+        439
+      ]
+    },
+    {
+      "id": "fetch-to-reddit",
+      "from": "fetch",
+      "to": "reddit",
+      "label": "browser fetch"
+    },
+    {
+      "id": "poll-to-arctic",
+      "from": "poll",
+      "to": "arctic",
+      "label": "if Reddit fails",
+      "variant": "dashed"
+    },
+    {
+      "id": "guild-to-d1",
+      "from": "guild",
+      "to": "d1",
+      "label": "sent ledger",
+      "fromSide": "top",
+      "toSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Reddit first",
+      "items": [
+        "One request per bundle of up to 20 subreddits",
+        "Arctic Shift when Reddit throttles or a page comes up short"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Nothing stored",
+      "items": [
+        "Media is uploaded to Discord, which keeps the copy",
+        "No gateway, no message content"
+      ]
+    }
+  ]
+}

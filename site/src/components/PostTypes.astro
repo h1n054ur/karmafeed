@@ -1,0 +1,201 @@
+---
+// Every kind of post, from docs/posts.md, each drawn as the card it becomes. A tab list picks which one the channel shows.
+import Art from "./discord/Art.astro";
+import Card from "./discord/Card.astro";
+import Message from "./discord/Message.astro";
+import Window from "./discord/Window.astro";
+
+const types = [
+  { id: "picture", name: "Picture", line: "Uploaded into the card, so it opens full size in Discord." },
+  { id: "gallery", name: "Gallery", line: "Up to 20 pictures, uploaded with their captions." },
+  { id: "video", name: "Video", line: "Uploaded with sound, so it plays inline on desktop and mobile." },
+  { id: "text", name: "Long text", line: "Short text goes in the card. Long posts become clean page images." },
+  { id: "poll", name: "Poll", line: "The question and its options, with a button to vote on Reddit." },
+  { id: "crosspost", name: "Crosspost", line: "The original post, with a note saying where it came from." },
+  { id: "link", name: "Link", line: "The link with Discord's own preview. X posts keep their text and media." },
+];
+---
+
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14" data-post-types>
+  <div role="tablist" aria-label="Kinds of post" aria-orientation="vertical" class="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+    {
+      types.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`panel-${t.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          class="group shrink-0 snap-start rounded-lg border border-line bg-surface px-4 py-2.5 text-left transition-colors hover:border-brand-300 hover:bg-tint aria-selected:border-brand-500 aria-selected:bg-tint lg:border-transparent lg:bg-transparent lg:px-5 lg:py-4 lg:aria-selected:border-line lg:aria-selected:bg-surface lg:aria-selected:shadow-[0_8px_24px_-12px_rgb(168_44_10/0.35)]"
+        >
+          <span class="flex items-center gap-x-3 text-base font-semibold whitespace-nowrap text-muted group-aria-selected:text-fg lg:text-lg">
+            <span aria-hidden="true" class="hidden h-5 w-1 rounded-full bg-line group-aria-selected:bg-brand-500 lg:block" />
+            {t.name}
+          </span>
+          <span class="mt-1 hidden pl-4 text-sm/6 text-muted lg:block">{t.line}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="lg:sticky lg:top-8 lg:self-start">
+    <Window channel="feeds" topic="Subreddits, as they post">
+      {/* Every card sits in the same grid cell, so the window is as tall as the tallest one: no card is cut, and switching never jumps. */}
+      <div class="grid *:[grid-area:1/1] *:self-end">
+      {/* Picture */}
+      <div role="tabpanel" id="panel-picture" aria-labelledby="tab-picture" data-panel>
+        <Message name="r/pics">
+          <Card title="Fog rolling into the valley just after sunrise" meta="u/someone · OC · 2 hours ago">
+            <div class="mt-3 aspect-[16/10] overflow-hidden rounded-lg"><Art scene="fog" /></div>
+          </Card>
+        </Message>
+      </div>
+
+      {/* Gallery */}
+      <div role="tabpanel" id="panel-gallery" aria-labelledby="tab-gallery" data-panel class="invisible" inert>
+        <Message name="r/itookapicture">
+          <Card title="Four days on the coast trail, one picture a day" meta="u/someone · ITAP · 40 minutes ago">
+            <div class="mt-3 grid grid-cols-2 gap-1 overflow-hidden rounded-lg">
+              <div class="aspect-4/3"><Art scene="desert" /></div>
+              <div class="aspect-4/3"><Art scene="forest" /></div>
+              <div class="aspect-4/3"><Art scene="snow" /></div>
+              <div class="relative aspect-4/3">
+                <Art scene="dusk" />
+                <span class="absolute inset-0 flex items-center justify-center bg-black/55 text-xl font-semibold text-white">+6</span>
+              </div>
+            </div>
+            <p class="mt-2.5 text-sm/6"><b class="text-white">1.</b> Day one, the dunes before the path turns north</p>
+            <p class="text-sm/6"><b class="text-white">2.</b> The pine stretch, mostly shade</p>
+          </Card>
+        </Message>
+      </div>
+
+      {/* Video */}
+      <div role="tabpanel" id="panel-video" aria-labelledby="tab-video" data-panel class="invisible" inert>
+        <Message name="r/videos">
+          <Card title="Timelapse of the harbour from dusk to the last ferry" meta="u/someone · 12 minutes ago">
+            <div class="relative mt-3 aspect-video overflow-hidden rounded-lg bg-black">
+              <Art scene="dusk" />
+              <span class="absolute inset-0 m-auto flex size-14 items-center justify-center rounded-full bg-black/60">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-1 size-7 fill-white"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
+              </span>
+              <div class="absolute inset-x-0 bottom-0 flex items-center gap-x-3 bg-linear-to-t from-black/80 to-transparent px-3 pt-6 pb-2 text-xs text-white">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-white"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
+                <span class="tabular-nums">0:00 / 0:42</span>
+                <span class="h-1 flex-1 rounded-full bg-white/30"><span class="block h-1 w-1/5 rounded-full bg-white"></span></span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-none stroke-white stroke-2"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+          </Card>
+        </Message>
+      </div>
+
+      {/* Long text */}
+      <div role="tabpanel" id="panel-text" aria-labelledby="tab-text" data-panel class="invisible" inert>
+        <Message name="r/WritingPrompts">
+          <Card title="[WP] The lighthouse keeper gets a letter addressed to the lighthouse" meta="u/someone · Writing Prompt · 1 hour ago">
+            <div class="mt-3 grid grid-cols-2 gap-1">
+              {
+                [
+                  [
+                    "The letter came on a Tuesday, which was unusual, because the boat only came on Thursdays.",
+                    "It was addressed, in careful blue ink, to the lighthouse itself. Not to the keeper. Not to the station. To the light.",
+                  ],
+                  [
+                    "Dear Lighthouse, it began. I have watched you every night for eleven years from the other side of the bay.",
+                    "I have a question I hope you can answer, since nobody else has been awake to see what you see.",
+                  ],
+                ].map((paras, n) => (
+                  <div class="overflow-hidden rounded-md bg-[#fbf8f2] sm:aspect-square p-3 text-[10px]/[1.5] text-[#2b2622]">
+                    <p class="text-[9px] font-semibold tracking-wide text-[#8a7f74] uppercase">Page {n + 1} of 3</p>
+                    {paras.map((para) => <p class="mt-1.5">{para}</p>)}
+                  </div>
+                ))
+              }
+            </div>
+          </Card>
+        </Message>
+      </div>
+
+      {/* Poll */}
+      <div role="tabpanel" id="panel-poll" aria-labelledby="tab-poll" data-panel class="invisible" inert>
+        <Message name="r/boardgames">
+          <Card title="How often does your group actually meet?" meta="u/someone · Discussion · 3 hours ago" buttons={["Vote on Reddit"]}>
+            <p class="mt-3 text-[15px]/6 text-dc-text">
+              We've gone from weekly to "whenever" and I miss the rhythm. Curious what works for everyone else.
+            </p>
+            <div class="mt-3 text-[15px]/7 text-dc-text">
+              <p class="font-bold text-white">📊 Poll</p>
+              <p>◯ Every week, same night</p>
+              <p>◯ Every other week</p>
+              <p>◯ Once a month</p>
+              <p>◯ Whenever people are free</p>
+              <p class="text-xs text-dc-muted">Closes in 2 days</p>
+            </div>
+          </Card>
+        </Message>
+      </div>
+
+      {/* Crosspost */}
+      <div role="tabpanel" id="panel-crosspost" aria-labelledby="tab-crosspost" data-panel class="invisible" inert>
+        <Message name="r/MostBeautiful">
+          <Card title="First snow on the ridge this morning" meta="u/someone · 25 minutes ago">
+            <p class="mt-2 text-xs text-dc-muted">↪️ Crossposted from <span class="text-dc-link">r/pics</span> · u/someone_else</p>
+            <div class="mt-3 aspect-[16/10] overflow-hidden rounded-lg"><Art scene="snow" /></div>
+          </Card>
+        </Message>
+      </div>
+
+      {/* Link */}
+      <div role="tabpanel" id="panel-link" aria-labelledby="tab-link" data-panel class="invisible" inert>
+        <Message name="r/urbanplanning">
+          <Card title="The city is turning its old tram depot into a covered market" meta="u/someone · News · 5 hours ago" buttons={["Open on Reddit", "Open example.com"]}>
+            <div class="mt-3 flex gap-x-3 rounded-md border-l-4 border-l-dc-sunk bg-dc-bg p-3">
+              <div class="min-w-0 flex-1">
+                <p class="text-xs text-dc-muted">example.com</p>
+                <p class="mt-1 text-sm font-semibold text-dc-link">Old tram depot to reopen as a covered market</p>
+                <p class="mt-1 text-sm text-dc-text">Stalls, a repair café and late opening on Fridays, from next spring.</p>
+              </div>
+              <div class="size-16 shrink-0 overflow-hidden rounded"><Art scene="city" /></div>
+            </div>
+          </Card>
+        </Message>
+      </div>
+      </div>
+    </Window>
+    <p class="mt-3 text-xs text-muted">Illustration of a real card's layout. Posts, names and pictures are made up.</p>
+  </div>
+</div>
+
+<script>
+  // Tabs: click or arrow keys pick a kind of post; the channel shows its card.
+  for (const root of document.querySelectorAll<HTMLElement>("[data-post-types]")) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
+        panel?.classList.toggle("invisible", !on);
+        panel?.toggleAttribute("inert", !on);
+      }
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    for (const [i, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (step) {
+          e.preventDefault();
+          select(tabs[(i + step + tabs.length) % tabs.length], true);
+        } else if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          select(tabs[e.key === "Home" ? 0 : tabs.length - 1], true);
+        }
+      });
+    }
+  }
+</script>

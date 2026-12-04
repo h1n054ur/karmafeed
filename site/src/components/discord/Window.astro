@@ -1,0 +1,27 @@
+---
+// A drawn Discord channel: the frame every illustration on the site sits in. Illustration only.
+interface Props {
+  channel?: string;
+  topic?: string;
+  class?: string;
+  /** Pin messages to the bottom, the way a channel scrolls. */
+  bottom?: boolean;
+}
+const { channel = "feeds", topic, class: extra = "", bottom = false } = Astro.props;
+---
+
+<div class={`flex flex-col overflow-hidden rounded-2xl bg-dc-bg text-dc-text shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)] ring-1 ring-black/40 ${extra}`}>
+  <div class="flex h-12 shrink-0 items-center gap-x-2 border-b border-dc-sunk px-4 text-[15px]">
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-dc-muted"><path d="M10.99 3.16A1 1 0 1 0 9 2.84L8.15 8H4a1 1 0 0 0 0 2h3.82l-.67 4H3a1 1 0 1 0 0 2h3.82l-.8 4.84a1 1 0 0 0 1.97.32L8.85 16h4.97l-.8 4.84a1 1 0 0 0 1.97.32l.86-5.16H20a1 1 0 1 0 0-2h-3.82l.67-4H21a1 1 0 1 0 0-2h-3.82l.8-4.84a1 1 0 1 0-1.97-.32L15.15 8h-4.97l.8-4.84ZM14.15 14l.67-4H9.85l-.67 4h4.97Z" /></svg>
+    <span class="font-semibold text-white">{channel}</span>
+    {topic && <span class="hidden truncate border-l border-dc-line pl-3 text-sm text-dc-muted sm:block">{topic}</span>}
+  </div>
+  <div class:list={["flex min-h-0 flex-1 flex-col gap-y-5 overflow-hidden px-4 py-5", bottom && "justify-end"]}>
+    <slot />
+  </div>
+  <div class="shrink-0 px-4 pb-4">
+    <div class="flex h-11 items-center rounded-lg bg-dc-raised px-4 text-[15px] text-dc-muted">
+      <slot name="composer">Message #{channel}</slot>
+    </div>
+  </div>
+</div>

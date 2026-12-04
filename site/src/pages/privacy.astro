@@ -1,0 +1,47 @@
+---
+import Legal from "../layouts/Legal.astro";
+---
+
+<Legal title="Privacy Policy" description="What Karmafeed stores, why, and how long it keeps it." updated="3 December 2026">
+  <p>
+    Karmafeed is built to know as little as possible. It never reads your server's messages: it has no gateway connection and no message content access. It
+    only sees the slash commands you send it, and Discord signs every one before Karmafeed reads it.
+  </p>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><strong>Servers:</strong> the server ID, when Karmafeed was added or removed, the Discord user ID of whoever added it, and the server's upload size limit.</li>
+    <li><strong>Feeds:</strong> which subreddits each channel follows, the channel ID, its filters (such as NSFW allowed), and the Discord user ID of whoever added the feed.</li>
+    <li><strong>Webhooks:</strong> the webhook Karmafeed creates in each feed channel to post with. Its URL is encrypted before it is stored.</li>
+    <li><strong>Delivery records:</strong> the IDs of posts already seen and of messages already sent, so nothing is posted twice.</li>
+    <li><strong>An audit log:</strong> who changed which feed and when, as IDs only.</li>
+  </ul>
+  <p>
+    We don't store message content, usernames, pictures or videos. Media is uploaded straight to Discord, which keeps its own copy. Our logs hold IDs and
+    outcomes, never post text or user details.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Seen and sent records: 7 days.</li>
+    <li>Audit log: 90 days.</li>
+    <li>Everything about a server, feeds and webhooks included: deleted 30 days after Karmafeed is removed from it. Adding it back within that time picks up where it left off.</li>
+  </ul>
+
+  <h2>Who we share it with</h2>
+  <p>
+    Nobody, and we don't sell anything. The data lives on Cloudflare, which runs Karmafeed for us. Requests for posts go to Reddit, through a fetch
+    service we run ourselves, and to Arctic Shift, a public archive of Reddit, when Reddit can't be read. They carry only subreddit names, post IDs and public media links. Linked X posts are read through FxTwitter. A Reddit video may be passed by its public link to Streamable to make a playable copy. None of these requests carry anything about your server or its
+    members.
+  </p>
+
+  <h2>Deleting your data</h2>
+  <p>
+    Removing Karmafeed from your server starts the 30-day deletion. To have a server's data deleted sooner, or to ask what we hold about you, email
+    <a href="mailto:support@karmafeed.app">support@karmafeed.app</a> with the server ID.
+  </p>
+
+  <h2>Changes</h2>
+  <p>We'll update this page when what we store changes. The date at the top shows the latest version.</p>
+  <p>Karmafeed is run by Borderless Technology Solutions and is not affiliated with Reddit, Inc. or Discord Inc.</p>
+</Legal>

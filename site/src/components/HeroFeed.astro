@@ -1,0 +1,190 @@
+---
+// The hero's live channel: a post is delivered every few seconds, its subreddit's tag lights up and the robot's
+// antenna blinks. Every post is drawn and made up. Paused off-screen, in a hidden tab, and for reduced motion.
+import Art from "./discord/Art.astro";
+import Card from "./discord/Card.astro";
+import Message from "./discord/Message.astro";
+import Window from "./discord/Window.astro";
+import Robot from "./Robot.astro";
+
+// Tags float around the channel on wide screens. Positions are relative to the window.
+// They sit on the window's edges, clear of the hero text and of the messages.
+const chips = [
+  { sub: "CozyPlaces", at: "left-12 -top-5", delay: "-1s" },
+  { sub: "space", at: "left-52 -top-5", delay: "-5s" },
+  { sub: "boardgames", at: "-right-10 top-1", delay: "-4s" },
+  { sub: "MostBeautiful", at: "-right-12 bottom-[7.5rem]", delay: "-6s" },
+  { sub: "pics", at: "-left-6 -bottom-5", delay: "-3s" },
+  { sub: "videos", at: "left-28 -bottom-5", delay: "-2s" },
+  { sub: "itookapicture", at: "right-20 -bottom-5", delay: "-2.5s" },
+];
+---
+
+<figure class="relative" data-hero-feed>
+  <Robot class="absolute -top-[66px] right-10 z-0 w-28 drop-shadow-[0_6px_10px_rgb(90_20_0/0.35)] sm:right-14" />
+
+  <div class="relative z-10">
+    <Window channel="feeds" topic="Subreddits, as they post" bottom class="h-[30rem] shadow-[0_40px_80px_-30px_rgb(70_12_0/0.75)] sm:h-[34rem]">
+      <div data-track class="flex flex-col gap-y-5">
+        <Message name="r/space" time="Today at 09:38">
+          <Card title="Saturn through a backyard telescope, stacked from 2,000 frames" meta="u/someone · Astrophotography · 6 minutes ago">
+            <div class="mt-3 aspect-[2/1] overflow-hidden rounded-lg"><Art scene="space" /></div>
+          </Card>
+        </Message>
+        <Message name="r/pics" time="Today at 09:41">
+          <Card title="Fog rolling into the valley just after sunrise" meta="u/someone · OC · 2 minutes ago">
+            <div class="mt-3 aspect-[2/1] overflow-hidden rounded-lg"><Art scene="fog" /></div>
+          </Card>
+        </Message>
+      </div>
+    </Window>
+  </div>
+
+  {
+    chips.map((c) => (
+      <span
+        data-chip={c.sub}
+        style={`animation-delay: ${c.delay}`}
+        class={`chip absolute z-20 hidden animate-bob items-center gap-x-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-brand-700 shadow-[0_8px_20px_-8px_rgb(90_20_0/0.55)] xl:inline-flex ${c.at}`}
+      >
+        <span aria-hidden="true" class="chip-dot size-2 rounded-full bg-brand-500" />
+        r/{c.sub}
+      </span>
+    ))
+  }
+
+  <figcaption class="sr-only">Illustration: posts from different subreddits arriving in a Discord channel as cards.</figcaption>
+
+  {/* The posts the channel cycles through. */}
+  <template data-sub="videos">
+    <Message name="r/videos">
+      <Card title="Timelapse of the harbour from dusk to the last ferry" meta="u/someone · 1 minute ago">
+        <div class="relative mt-3 aspect-[2/1] overflow-hidden rounded-lg">
+          <Art scene="dusk" />
+          <span class="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-black/60">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="ml-0.5 size-6 fill-white"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" /></svg>
+          </span>
+        </div>
+      </Card>
+    </Message>
+  </template>
+  <template data-sub="boardgames">
+    <Message name="r/boardgames">
+      <Card title="How often does your group actually meet?" meta="u/someone · Discussion · just now" buttons={["Vote on Reddit"]}>
+        <div class="mt-3 text-[15px]/7 text-dc-text">
+          <p class="font-bold text-white">📊 Poll</p>
+          <p>◯ Every week, same night</p>
+          <p>◯ Every other week</p>
+          <p>◯ Whenever people are free</p>
+        </div>
+      </Card>
+    </Message>
+  </template>
+  <template data-sub="MostBeautiful">
+    <Message name="r/MostBeautiful">
+      <Card title="First snow on the ridge this morning" meta="u/someone · 3 minutes ago">
+        <p class="mt-2 text-xs text-dc-muted">↪️ Crossposted from <span class="text-dc-link">r/pics</span></p>
+        <div class="mt-3 aspect-[2/1] overflow-hidden rounded-lg"><Art scene="snow" /></div>
+      </Card>
+    </Message>
+  </template>
+  <template data-sub="itookapicture">
+    <Message name="r/itookapicture">
+      <Card title="Four days on the coast trail, one picture a day" meta="u/someone · ITAP · 1 minute ago">
+        <div class="mt-3 grid grid-cols-4 gap-1 overflow-hidden rounded-lg">
+          <div class="aspect-square"><Art scene="desert" /></div>
+          <div class="aspect-square"><Art scene="forest" /></div>
+          <div class="aspect-square"><Art scene="snow" /></div>
+          <div class="aspect-square"><Art scene="dusk" /></div>
+        </div>
+      </Card>
+    </Message>
+  </template>
+  <template data-sub="CozyPlaces">
+    <Message name="r/CozyPlaces">
+      <Card title="The view from my reading spot after dark" meta="u/someone · just now">
+        <div class="mt-3 aspect-[2/1] overflow-hidden rounded-lg"><Art scene="city" /></div>
+      </Card>
+    </Message>
+  </template>
+  <template data-sub="space">
+    <Message name="r/space">
+      <Card title="Saturn through a backyard telescope, stacked from 2,000 frames" meta="u/someone · Astrophotography · just now">
+        <div class="mt-3 aspect-[2/1] overflow-hidden rounded-lg"><Art scene="space" /></div>
+      </Card>
+    </Message>
+  </template>
+  <template data-sub="pics">
+    <Message name="r/pics">
+      <Card title="Fog rolling into the valley just after sunrise" meta="u/someone · OC · just now">
+        <div class="mt-3 aspect-[2/1] overflow-hidden rounded-lg"><Art scene="fog" /></div>
+      </Card>
+    </Message>
+  </template>
+</figure>
+
+<style>
+  .chip {
+    transition:
+      background-color 250ms,
+      color 250ms,
+      scale 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .chip.is-live {
+    background: #a82c0a;
+    color: #fff;
+    scale: 1.12;
+  }
+  .chip.is-live .chip-dot {
+    background: #ffd23f;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-hero-feed]");
+  const track = root?.querySelector<HTMLElement>("[data-track]");
+  if (root && track && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const posts = [...root.querySelectorAll<HTMLTemplateElement>("template[data-sub]")];
+    const robot = root.querySelector<SVGElement>(".robot");
+    const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
+    let next = 0;
+    let timer: number | undefined;
+
+    const flash = (el: Element | null | undefined, cls: string, ms: number) => {
+      if (!el) return;
+      el.classList.remove(cls);
+      void (el as HTMLElement).getBoundingClientRect();
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), ms);
+    };
+
+    const deliver = () => {
+      const post = posts[next++ % posts.length];
+      const message = post.content.firstElementChild?.cloneNode(true) as HTMLElement;
+      const time = message.querySelector("[data-time]");
+      if (time) time.textContent = `Today at ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      track.append(message);
+      // The channel is pinned to its newest message, so lift everything by the new one's height.
+      const lift = message.offsetHeight + parseFloat(getComputedStyle(track).rowGap || "0");
+      track.animate([{ transform: `translateY(${lift}px)` }, { transform: "translateY(0)" }], { duration: 750, easing: ease });
+      message.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 200, fill: "backwards" });
+      while (track.children.length > 4) track.firstElementChild?.remove();
+      flash(root.querySelector(`[data-chip="${post.dataset.sub}"]`), "is-live", 1500);
+      flash(robot, "is-sending", 700);
+    };
+
+    const start = () => {
+      if (timer === undefined) timer = window.setInterval(deliver, 3400);
+    };
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+    let onScreen = false;
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      onScreen && !document.hidden ? start() : stop();
+    }).observe(root);
+    document.addEventListener("visibilitychange", () => (onScreen && !document.hidden ? start() : stop()));
+  }
+</script>

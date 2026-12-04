@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Bricolage Grotesque (OFL, public/fonts/OFL.txt), self-hosted so the site makes no third-party requests. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Light and dark follow Starlight's data-theme, so the site and the docs share one choice. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --page: #fffaf6;
+  --surface: #ffffff;
+  --tint: #fff0e7;
+  --line: #f2ddd0;
+  --fg: #2a1209;
+  --muted: #74503f;
+  --accent-text: #c2380c;
+  --grid: rgb(194 56 12 / 0.07);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --page: #150b07;
+  --surface: #1d100a;
+  --tint: #26140c;
+  --line: #3a2116;
+  --fg: #fbeee6;
+  --muted: #c49d8b;
+  --accent-text: #ff8a52;
+  --grid: rgb(255 138 82 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent-text);
+}
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  /* The logo's orange, from its bright corner to its deep one. brand-700 carries white text (4.6:1). */
+  --color-brand-300: #ffb08a;
+  --color-brand-400: #ff8a52;
+  --color-brand-500: #f4622a;
+  --color-brand-600: #e2471a;
+  --color-brand-700: #c9380e;
+  --color-brand-800: #a82c0a;
+
+  /* Discord's own colours, used only inside the drawn channel. */
+  --color-dc-bg: #313338;
+  --color-dc-raised: #2b2d31;
+  --color-dc-sunk: #1e1f22;
+  --color-dc-line: #3f4147;
+  --color-dc-text: #dbdee1;
+  --color-dc-muted: #949ba4;
+  --color-dc-link: #00a8fc;
+  --color-dc-button: #4e5058;
+  --color-dc-blurple: #5865f2;
+  --color-dc-accent: #ff8800;
+
+  --animate-bob: bob 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  html {
+    font-optical-sizing: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+  ::selection {
+    background: var(--color-brand-500);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* The logo's ground: its orange-to-red sweep. Deepest on the left, where the white text sits. */
+  .bg-logo {
+    background: linear-gradient(115deg, #b52a0b 0%, #d23d12 38%, #ea521f 70%, #ff7433 100%);
+  }
+  /* The logo's faint grid, as a background graphic. */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--grid-color, var(--grid)) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color, var(--grid)) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

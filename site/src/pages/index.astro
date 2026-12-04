@@ -1,0 +1,279 @@
+---
+import AddButton from "../components/AddButton.astro";
+import HeroFeed from "../components/HeroFeed.astro";
+import Message from "../components/discord/Message.astro";
+import Window from "../components/discord/Window.astro";
+import PostTypes from "../components/PostTypes.astro";
+import Robot from "../components/Robot.astro";
+import Base from "../layouts/Base.astro";
+
+const ticker = ["pics", "aww", "videos", "space", "EarthPorn", "boardgames", "WritingPrompts", "CozyPlaces", "itookapicture", "MostBeautiful", "Art", "food", "gaming", "photography", "news", "books"];
+
+// Icons are simple strokes, drawn to match: eye off, bell off, shield, image.
+const promises = [
+  {
+    title: "Never reads your messages.",
+    body: "No gateway connection, no message content. Karmafeed only receives the slash commands you send it, and Discord signs every one.",
+    icon: "M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.9M6.6 6.6C4 8.3 2.5 12 2.5 12s3.5 7 9.5 7a9.6 9.6 0 0 0 5.4-1.6",
+  },
+  {
+    title: "Never pings anyone.",
+    body: "Every message goes out with mentions turned off. A post that says @everyone stays plain text.",
+    icon: "M3 3l18 18M17 17H4l1.6-2A6 6 0 0 0 7 11V9a5 5 0 0 1 .7-2.6M10 3.3A5 5 0 0 1 17 8v3a6 6 0 0 0 1 3.3M10 20a2.2 2.2 0 0 0 4 0",
+  },
+  {
+    title: "Never asks for Administrator.",
+    body: "View Channel, Send Messages, Embed Links, Attach Files and Manage Webhooks. Nothing else.",
+    link: { href: "/docs/reference/permissions/", label: "Why each one" },
+    icon: "M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3ZM9 12l2 2 4-4",
+  },
+  {
+    title: "Keeps no pictures or videos.",
+    body: "Media is uploaded straight to Discord, which keeps its own copy. Karmafeed stores IDs and settings, never content.",
+    link: { href: "/privacy/", label: "What it stores" },
+    icon: "M4 5h16v14H4zM4 15l4-4 5 5M13 13l2-2 5 5M15.5 8.5h.01",
+  },
+];
+
+const faqs = [
+  { q: "Who can add or remove feeds?", a: "Members with Manage Server (or Administrator). Anyone can run /feed list and /feed preview." },
+  { q: "How quickly do posts arrive?", a: "Usually within a few minutes. Busy subreddits are checked every minute, quiet ones less often." },
+  { q: "Will it flood a channel with old posts?", a: "No. Only posts made after the feed was added are sent. Nothing older shows up." },
+  { q: "What about NSFW subreddits?", a: "NSFW posts are skipped by default. A feed can allow them with /feed settings, and only in a channel marked age-restricted." },
+  { q: "How many feeds can a server have?", a: "Up to 50, and up to 10 subreddits in one /feed add." },
+  { q: "How do I remove it?", a: "Run /feed remove for one feed, or kick Karmafeed from the server. Everything it stored about a server is deleted 30 days after it leaves." },
+];
+const link = "font-semibold text-accent underline decoration-current/30 underline-offset-4 hover:decoration-current";
+---
+
+<Base
+  tone="orange"
+  title="Karmafeed: Reddit feeds for Discord"
+  description="Follow subreddits in your Discord server. Every new post arrives as a native card, with its pictures, galleries and video with sound."
+>
+  <!-- Hero: the logo's orange, its grid and its ring, with the live channel. -->
+  <section class="bg-logo relative isolate overflow-hidden text-white">
+    <div aria-hidden="true" class="grid-lines absolute inset-0 -z-10 [--grid-color:rgb(255_255_255/0.1)] [mask-image:radial-gradient(ellipse_at_70%_40%,#000_30%,transparent_75%)]"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-[46%] left-[72%] -z-10 hidden lg:block">
+      <span class="ring-wave absolute top-0 left-0 size-[44rem] rounded-full border-2 border-white/25"></span>
+      <span class="ring-wave absolute top-0 left-0 size-[44rem] rounded-full border-2 border-white/25" style="animation-delay: -2.7s"></span>
+      <span class="ring-wave absolute top-0 left-0 size-[44rem] rounded-full border-2 border-white/25" style="animation-delay: -5.4s"></span>
+    </div>
+
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-x-20 gap-y-24 px-5 pt-28 pb-20 sm:px-8 sm:pt-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-40 lg:pb-28">
+      <div>
+        <p class="flex items-center gap-x-2 text-base font-semibold text-white/90">
+          <span class="relative flex size-2.5"><span class="absolute inset-0 animate-ping rounded-full bg-[#ffd23f]"></span><span class="relative size-2.5 rounded-full bg-[#ffd23f]"></span></span>
+          Reddit feeds for Discord
+        </p>
+        <h1 class="mt-5 text-[2.9rem]/[1] font-extrabold tracking-[-0.025em] text-balance sm:text-6xl/[0.98] lg:text-[4.5rem]/[0.95]">
+          The whole post, right in your channel.
+        </h1>
+        <p class="mt-6 max-w-[34rem] text-lg/7 font-medium text-pretty text-white sm:text-xl/8">
+          Karmafeed follows the subreddits you pick and posts each new one as a native Discord card, with its pictures, galleries and video with sound. Nobody has to leave the server.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <AddButton variant="white" />
+          <a href="/docs/" class="rounded-lg py-2 text-base font-semibold text-white underline decoration-white/50 decoration-2 underline-offset-[6px] hover:decoration-white">Read the docs</a>
+        </div>
+        <ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white/90">
+          {
+            ["Never reads messages", "Never pings", "Never Administrator"].map((t) => (
+              <li class="flex items-center gap-x-1.5">
+                <svg aria-hidden="true" viewBox="0 0 20 20" class="size-4 fill-[#ffd23f]"><path d="M16.7 4.2a.8.8 0 0 1 .1 1l-8 10.5a.8.8 0 0 1-1.1.1l-4.5-4.5a.8.8 0 1 1 1-1l3.9 3.8 7.5-9.8a.8.8 0 0 1 1.1-.1Z" /></svg>
+                {t}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <HeroFeed />
+    </div>
+  </section>
+
+  <!-- Ticker: subreddit names running past, like a feed. Decorative. -->
+  <div aria-hidden="true" class="group overflow-hidden bg-brand-800 py-4 text-white select-none">
+    <div class="flex w-max animate-marquee gap-x-8 pr-8 group-hover:[animation-play-state:paused]">
+      {
+        [...ticker, ...ticker].map((s) => (
+          <span class="flex items-center gap-x-8 text-lg font-bold tracking-tight whitespace-nowrap">
+            r/{s}
+            <svg viewBox="0 0 12 12" class="size-3 fill-[#ffd23f]"><path d="M6 0l1.6 4.4L12 6l-4.4 1.6L6 12 4.4 7.6 0 6l4.4-1.6Z" /></svg>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Every kind of post -->
+  <section id="posts" class="relative isolate scroll-mt-8 py-24 sm:py-32">
+    <div aria-hidden="true" class="grid-lines absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]"></div>
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <p class="text-base font-semibold text-accent">Every kind of post</p>
+        <h2 class="mt-3 text-4xl/[1.05] font-extrabold tracking-[-0.022em] text-balance sm:text-[3.25rem]/[1]">The post, not a link to it.</h2>
+        <p class="mt-5 text-lg/8 text-pretty text-muted">
+          Most feed bots post a link and hope the preview works. Karmafeed uploads the post itself, so every kind of post reads properly in Discord. Pick one to see how it lands.
+        </p>
+      </div>
+      <div class="mt-12 sm:mt-16">
+        <PostTypes />
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup: a real sequence, so it is numbered. -->
+  <section id="setup" class="relative isolate scroll-mt-8 overflow-hidden bg-tint py-24 sm:py-32">
+    <div aria-hidden="true" class="absolute -right-48 -bottom-56 -z-10 size-[36rem] rounded-full border-[3rem] border-brand-500/10"></div>
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div>
+        <p class="text-base font-semibold text-accent">Setup</p>
+        <h2 class="mt-3 text-4xl/[1.05] font-extrabold tracking-[-0.022em] text-balance sm:text-[3.25rem]/[1]">One command, then it runs itself.</h2>
+        <ol class="relative mt-10 space-y-8">
+          <span aria-hidden="true" class="absolute top-6 bottom-6 left-5 w-0.5 bg-brand-500/25"></span>
+          {
+            [
+              ["Add Karmafeed to your server", "Pick a server and approve. You need Manage Server there."],
+              ["Run /feed add", "Up to 10 subreddits and, if you like, a channel. Each name is checked on Reddit before it's saved."],
+              ["New posts arrive", "From then on, every new post shows up as a card. Nothing older is posted."],
+            ].map(([title, body], n) => (
+              <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-4">
+                <span class="flex size-10 items-center justify-center rounded-full bg-brand-700 text-base font-bold text-white tabular-nums ring-4 ring-tint">{n + 1}</span>
+                <div>
+                  <h3 class="text-lg font-bold">{title}</h3>
+                  <p class="mt-1 text-base/7 text-muted">{body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <AddButton />
+          <a href="/docs/start/first-feed/" class={`rounded-lg py-2 text-base ${link}`}>Your first feed, step by step</a>
+        </div>
+      </div>
+
+      <figure class="lg:pt-10">
+        <Window channel="general" bottom class="h-[26rem] shadow-[0_30px_60px_-30px_rgb(120_30_0/0.55)]">
+          <Message name="Karmafeed" time="Today at 09:40">
+            <p class="text-[15px]/6">
+              Following <span class="text-white">r/pics</span>, <span class="text-white">r/aww</span> in <span class="rounded-[3px] bg-dc-blurple/30 px-0.5 font-medium text-[#c9cdfb]">#feeds</span>. New posts appear there within a minute or two; nothing older is posted.
+            </p>
+            <p class="mt-1 flex items-center gap-x-1.5 text-xs text-dc-muted">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-dc-muted"><path d="M12 5C5.65 5 2 12 2 12s3.65 7 10 7 10-7 10-7-3.65-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" /></svg>
+              Only you can see this · <span class="text-dc-link">Dismiss message</span>
+            </p>
+          </Message>
+          <Fragment slot="composer">
+            <span class="flex min-w-0 items-center gap-x-2 overflow-hidden whitespace-nowrap">
+              <span class="font-semibold text-dc-text">/feed add</span>
+              <span class="rounded bg-dc-bg px-1.5 py-0.5 text-sm"><span class="text-dc-muted">subreddits:</span> <span class="text-white">pics, aww</span></span>
+              <span class="rounded bg-dc-bg px-1.5 py-0.5 text-sm"><span class="text-dc-muted">channel:</span> <span class="text-[#c9cdfb]">#feeds</span></span>
+            </span>
+          </Fragment>
+        </Window>
+        <figcaption class="mt-3 text-xs text-muted">The reply only you see, word for word. Illustration of the Discord client.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Promises: what it never does. -->
+  <section class="py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <p class="text-base font-semibold text-accent">Privacy</p>
+      <h2 class="mt-3 max-w-2xl text-4xl/[1.05] font-extrabold tracking-[-0.022em] text-balance sm:text-[3.25rem]/[1]">Built to know as little as possible.</h2>
+      <dl class="mt-14 grid gap-x-16 gap-y-12 sm:grid-cols-2">
+        {
+          promises.map((p) => (
+            <div class="grid grid-cols-[3rem_1fr] gap-x-5">
+              <span class="flex size-12 items-center justify-center rounded-2xl bg-tint text-accent">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={p.icon} />
+                </svg>
+              </span>
+              <div>
+                <dt class="text-2xl/tight font-bold tracking-[-0.015em]">{p.title}</dt>
+                <dd class="mt-2 text-base/7 text-muted">
+                  {p.body}
+                  {p.link && (
+                    <>
+                      {" "}
+                      <a href={p.link.href} class={link}>
+                        {p.link.label}
+                      </a>
+                    </>
+                  )}
+                </dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section id="faq" class="scroll-mt-8 border-t border-line py-24 sm:py-32">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <div>
+        <h2 class="text-4xl/[1.05] font-extrabold tracking-[-0.022em] sm:text-[3.25rem]/[1]">Questions</h2>
+        <p class="mt-5 text-base/7 text-muted">
+          More in the <a href="/docs/reference/faq/" class={link}>FAQ</a>, or write to{" "}
+          <a href="mailto:support@karmafeed.app" class={link}>support@karmafeed.app</a>.
+        </p>
+      </div>
+      <div class="divide-y divide-line border-y border-line">
+        {
+          faqs.map((f) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-x-6 py-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-tint text-accent transition-transform duration-200 group-open:rotate-45">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-none stroke-current stroke-[2.5]">
+                    <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="-mt-1 max-w-2xl pb-6 text-base/7 text-muted">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Close: the logo's orange again, with the robot. -->
+  <section class="bg-logo relative isolate overflow-hidden text-white">
+    <div aria-hidden="true" class="grid-lines absolute inset-0 -z-10 [--grid-color:rgb(255_255_255/0.1)]"></div>
+    <div aria-hidden="true" class="absolute top-1/2 right-[-6rem] -z-10 size-[36rem] -translate-y-1/2 rounded-full border-[2.5rem] border-white/10"></div>
+    <div class="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-20 sm:px-8 sm:py-28 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-4xl/[1.02] font-extrabold tracking-[-0.025em] text-balance sm:text-6xl/[0.98]">Bring your subreddits home.</h2>
+        <p class="mt-4 text-lg/7 font-medium text-white">Add Karmafeed, run one command, and the posts start arriving.</p>
+        <div class="mt-8"><AddButton variant="white" /></div>
+      </div>
+      <Robot class="hidden w-52 shrink-0 animate-bob drop-shadow-[0_16px_24px_rgb(90_20_0/0.4)] md:block lg:w-64" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Rings spread from behind the channel, like the logo's ring broadcasting. */
+  .ring-wave {
+    translate: -50% -50%;
+    animation: wave 8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+  @keyframes wave {
+    from {
+      scale: 0.45;
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      scale: 1.5;
+      opacity: 0;
+    }
+  }
+</style>

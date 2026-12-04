@@ -1,0 +1,64 @@
+---
+// Karmafeed's robot, redrawn from the logo as a vector so it can blink and light its antenna.
+interface Props {
+  class?: string;
+}
+const { class: extra = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 120 104" aria-hidden="true" class={`robot ${extra}`}>
+  <path d="M60 32V18l18-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="robot-ring" cx="83" cy="8" r="8" fill="none" stroke="#fff" stroke-width="2" />
+  <circle class="robot-bulb" cx="83" cy="8" r="7.5" fill="#fff" />
+  <rect x="8" y="54" width="12" height="24" rx="5" fill="#fff" />
+  <rect x="100" y="54" width="12" height="24" rx="5" fill="#fff" />
+  <rect x="16" y="30" width="88" height="70" rx="24" fill="#fff" />
+  <g class="robot-eyes" fill="#e2471a">
+    <circle cx="44" cy="60" r="9" />
+    <circle cx="76" cy="60" r="9" />
+  </g>
+  <path d="M44 78q16 12 32 0" fill="none" stroke="#e2471a" stroke-width="5" stroke-linecap="round" />
+</svg>
+
+<style>
+  .robot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5.5s infinite;
+  }
+  .robot-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  .robot-bulb {
+    transition: fill 200ms;
+  }
+  /* Set for a moment by the hero feed each time a post is delivered. */
+  :global(.robot.is-sending) .robot-bulb {
+    fill: #ffd23f;
+  }
+  :global(.robot.is-sending) .robot-ring {
+    animation: ping 700ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+    95% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes ping {
+    from {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+# Creates the GitHub release for a vX.Y.Z tag, with its notes from CHANGELOG.md. Karmafeed is hosted, so there is
+# nothing to build or upload: the release marks the snapshot the tag was cut from. The tag must match the version in
+# cloud/package.json, and CHANGELOG.md must have a section for it.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the version and write the notes
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          package=$(jq -r .version cloud/package.json)
+          if [ "$version" != "$package" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $package in cloud/package.json"
+            exit 1
+          fi
+          awk -v version="$version" '
+            /^## / { if (section) exit; if (index($0, "[" version "]")) { section = 1; next } }
+            section { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Karmafeed $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

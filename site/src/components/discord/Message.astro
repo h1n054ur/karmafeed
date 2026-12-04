@@ -1,0 +1,21 @@
+---
+// One message in the drawn channel. Karmafeed posts through a webhook named after the subreddit, with the app's avatar.
+interface Props {
+  name: string;
+  time?: string;
+  class?: string;
+}
+const { name, time = "Today at 09:41", class: extra = "" } = Astro.props;
+---
+
+<div class={`flex gap-x-3.5 ${extra}`}>
+  <img src="/icon.png" alt="" width="40" height="40" class="size-10 shrink-0 rounded-full" />
+  <div class="min-w-0 flex-1">
+    <p class="flex flex-wrap items-baseline gap-x-1.5 leading-6">
+      <span class="text-[15px] font-semibold text-white">{name}</span>
+      <span class="relative -top-px rounded-[3px] bg-dc-blurple px-1 text-[10px] leading-4 font-semibold text-white">APP</span>
+      <span class="text-xs text-dc-muted" data-time>{time}</span>
+    </p>
+    <div class="mt-1"><slot /></div>
+  </div>
+</div>

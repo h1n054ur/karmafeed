@@ -1,0 +1,45 @@
+name: Bug report
+description: Report something that is broken in Karmafeed.
+body:
+  - type: checkboxes
+    id: checked-issues-and-docs
+    attributes:
+      label: Before reporting
+      options:
+        - label: I searched the [existing issues](https://github.com/h1n054ur/karmafeed/issues) and read the [docs](https://karmafeed.app/docs/).
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is affected?
+      options:
+        - A post card (missing, late or wrong)
+        - A /feed command
+        - The site or docs
+        - Other or unsure
+    validations:
+      required: true
+  - type: input
+    id: post
+    attributes:
+      label: Reddit post link
+      description: For a card problem, the link of the post it was about.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that led to the problem.
+    validations:
+      required: true

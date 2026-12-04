@@ -1,0 +1,86 @@
+---
+// Small drawn scenes that stand in for a post's pictures. Authored here, so no Reddit media or anyone's photo is shown.
+interface Props {
+  scene: "fog" | "dusk" | "desert" | "forest" | "city" | "snow" | "space";
+  class?: string;
+}
+const { scene, class: extra = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class={`block h-full w-full ${extra}`}>
+  {
+    scene === "fog" && (
+      <>
+        <rect width="160" height="100" fill="#c9d3d6" />
+        <circle cx="118" cy="30" r="11" fill="#f2ead8" />
+        <path d="M0 58 32 30l22 18 26-26 30 30 18-14 32 24v38H0Z" fill="#7f9197" />
+        <rect y="54" width="160" height="10" fill="#e6ecec" opacity=".75" />
+        <path d="M0 74 24 56l24 14 30-22 28 22 22-12 32 20v22H0Z" fill="#4c5f63" />
+        <rect y="72" width="160" height="7" fill="#e6ecec" opacity=".55" />
+        <path d="M0 100V86l18-6 20 8 26-10 24 9 22-7 26 6 24-4v18Z" fill="#2c3a3d" />
+      </>
+    )
+  }
+  {
+    scene === "dusk" && (
+      <>
+        <rect width="160" height="100" fill="#f0a46b" />
+        <rect y="36" width="160" height="30" fill="#e7835a" />
+        <circle cx="80" cy="64" r="16" fill="#ffd9a0" />
+        <rect y="64" width="160" height="36" fill="#3d4f6b" />
+        <path d="M60 70h40M66 76h28M72 82h16" stroke="#ffd9a0" stroke-width="2" opacity=".7" />
+        <path d="M0 64h46l6-4h12l4 4" fill="none" stroke="#2a3549" stroke-width="3" />
+      </>
+    )
+  }
+  {
+    scene === "desert" && (
+      <>
+        <rect width="160" height="100" fill="#f3d9b1" />
+        <circle cx="40" cy="28" r="10" fill="#fff3dc" />
+        <path d="M0 70c30-18 60-18 90-6s50 4 70-6v42H0Z" fill="#d98b4f" />
+        <path d="M0 84c40-14 80-10 160 2v14H0Z" fill="#b5652f" />
+      </>
+    )
+  }
+  {
+    scene === "forest" && (
+      <>
+        <rect width="160" height="100" fill="#cfe0c3" />
+        <path d="M0 100V70l14-30 14 30 12-36 14 36 14-28 14 28 12-34 14 34 14-30 14 30 10-24 10 24v30Z" fill="#3f6b4a" />
+        <path d="M0 100V84l18-20 16 20 18-24 18 24 18-18 18 18 18-22 18 22 18-16v36Z" fill="#244530" />
+      </>
+    )
+  }
+  {
+    scene === "city" && (
+      <>
+        <rect width="160" height="100" fill="#1d2440" />
+        <circle cx="126" cy="22" r="7" fill="#f4efe0" />
+        <path d="M0 100V58h14V40h16v24h10V30h18v40h12V48h14v20h12V36h20v30h12V52h14v20h18v28Z" fill="#0f1426" />
+        <path d="M18 46h3M24 46h3M18 54h3M48 38h3M54 46h3M48 54h3M106 44h3M112 52h3M106 60h3M88 56h3" stroke="#f6c45e" stroke-width="2" />
+      </>
+    )
+  }
+  {
+    scene === "space" && (
+      <>
+        <rect width="160" height="100" fill="#0e1330" />
+        <path d="M12 14h1M30 40h1M52 10h1M70 30h1M96 12h1M140 20h1M150 60h1M20 76h1M118 84h1M60 88h1M84 52h1M8 50h1" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="96" cy="54" r="22" fill="#e58a4e" />
+        <path d="M76 48c8 4 30 6 40-2M78 60c10 4 26 4 36-2" stroke="#c4643a" stroke-width="3" fill="none" />
+        <ellipse cx="96" cy="56" rx="40" ry="8" fill="none" stroke="#f6d3a6" stroke-width="2.5" transform="rotate(-14 96 56)" />
+      </>
+    )
+  }
+  {
+    scene === "snow" && (
+      <>
+        <rect width="160" height="100" fill="#a9c6dc" />
+        <path d="M0 72 40 24l20 22 24-30 40 50 36-22v56H0Z" fill="#f4f7fa" />
+        <path d="M40 24 30 38l10-4 6 6ZM84 16 72 32l12-4 8 8Z" fill="#c9d8e4" />
+        <path d="M0 100V82c40-10 90-12 160 0v18Z" fill="#6f8ba3" />
+      </>
+    )
+  }
+</svg>

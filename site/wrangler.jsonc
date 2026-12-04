@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The landing site. Kept apart from the bot Worker (cloud/), so a site deploy never touches the bot.
+  "name": "karmafeed-site",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "karmafeed.app", "custom_domain": true },
+    { "pattern": "www.karmafeed.app", "custom_domain": true },
+    { "pattern": "docs.karmafeed.app", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,36 @@
+---
+import { repo } from "../repo";
+import AddButton from "./AddButton.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  tone?: "page" | "orange";
+}
+const { tone = "page" } = Astro.props;
+const onOrange = tone === "orange";
+
+const nav = [
+  // On phones only the toggle stays: the page itself carries the docs link and the button.
+  { name: "Post types", href: "/#posts", show: "hidden md:block" },
+  { name: "Setup", href: "/#setup", show: "hidden md:block" },
+  { name: "Docs", href: "/docs/", show: "hidden sm:block" },
+];
+const link = onOrange ? "text-white/90 hover:bg-white/15 hover:text-white" : "text-muted hover:bg-tint hover:text-fg";
+---
+
+<header class={onOrange ? "absolute inset-x-0 top-0 z-30 text-white" : "border-b border-line bg-page text-fg"}>
+  <nav aria-label="Main" class="mx-auto flex h-16 max-w-6xl items-center gap-x-6 px-5 sm:h-20 sm:px-8">
+    <a href="/" class="-m-1 flex items-center gap-x-2.5 rounded-lg p-1">
+      <img src="/icon.png" alt="" width="36" height="36" class:list={["size-9 rounded-full", onOrange && "ring-2 ring-white/70"]} />
+      <span class="text-xl font-bold tracking-tight">Karmafeed</span>
+    </a>
+    <div class="ml-auto flex items-center gap-x-1 sm:gap-x-2">
+      {nav.map((item) => <a href={item.href} class:list={["rounded-lg px-3 py-2 text-sm font-semibold transition-colors", item.show, link]}>{item.name}</a>)}
+      <a href={repo} aria-label="Karmafeed on GitHub" title="GitHub" class:list={["inline-flex size-9 items-center justify-center rounded-lg transition-colors", link]}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
+      </a>
+      <ThemeToggle class={link} />
+      <span class="ml-1 hidden sm:block"><AddButton variant={onOrange ? "white" : "brand"} size="sm" /></span>
+    </div>
+  </nav>
+</header>
