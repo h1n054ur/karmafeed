@@ -6,6 +6,7 @@ import Window from "../components/discord/Window.astro";
 import PostTypes from "../components/PostTypes.astro";
 import Robot from "../components/Robot.astro";
 import Base from "../layouts/Base.astro";
+import { discord } from "../repo";
 
 const ticker = ["pics", "aww", "videos", "space", "EarthPorn", "boardgames", "WritingPrompts", "CozyPlaces", "itookapicture", "MostBeautiful", "Art", "food", "gaming", "photography", "news", "books"];
 
@@ -75,6 +76,7 @@ const link = "font-semibold text-accent underline decoration-current/30 underlin
         <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
           <AddButton variant="white" />
           <a href="/docs/" class="rounded-lg py-2 text-base font-semibold text-white underline decoration-white/50 decoration-2 underline-offset-[6px] hover:decoration-white">Read the docs</a>
+          <a href={discord} class="rounded-lg py-2 text-base font-semibold text-white underline decoration-white/50 decoration-2 underline-offset-[6px] hover:decoration-white">See it live on Discord</a>
         </div>
         <ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white/90">
           {
@@ -218,7 +220,8 @@ const link = "font-semibold text-accent underline decoration-current/30 underlin
       <div>
         <h2 class="text-4xl/[1.05] font-extrabold tracking-[-0.022em] sm:text-[3.25rem]/[1]">Questions</h2>
         <p class="mt-5 text-base/7 text-muted">
-          More in the <a href="/docs/reference/faq/" class={link}>FAQ</a>, or write to{" "}
+          More in the <a href="/docs/reference/faq/" class={link}>FAQ</a>, ask in the{" "}
+          <a href={discord} class={link}>Karmafeed Discord</a>, or write to{" "}
           <a href="mailto:support@karmafeed.app" class={link}>support@karmafeed.app</a>.
         </p>
       </div>

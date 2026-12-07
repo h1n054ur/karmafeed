@@ -10,13 +10,14 @@
 
 <p align="center">
   <img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-E2471A?style=flat-square">
-  <img alt="Discord" src="https://img.shields.io/badge/chat-Discord-5865F2?style=flat-square">
+  <a href="https://discord.gg/4KGkUpumpK"><img alt="Discord" src="https://img.shields.io/badge/chat-Discord-5865F2?style=flat-square"></a>
   <img alt="Runs on Cloudflare Workers" src="https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-1F2937?style=flat-square">
   <a href="https://karmafeed.app/docs/"><img alt="Docs" src="https://img.shields.io/badge/docs-karmafeed.app-E2471A?style=flat-square&labelColor=1F2937"></a>
 </p>
 
 <p align="center">
   <a href="https://karmafeed.app/add"><img alt="Add to Discord" src="https://img.shields.io/badge/Add%20to%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+  <a href="https://discord.gg/4KGkUpumpK"><img alt="See it live" src="https://img.shields.io/badge/See%20it%20live-1F2937?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
 </p>
 
 <p align="center"><sub>Not affiliated with Reddit, Inc.</sub></p>
@@ -88,6 +89,8 @@ The original post's media, with a line saying where it was crossposted from.
 ## Quick start
 
 Karmafeed is hosted, so there is nothing to run. [Add it to a server](https://karmafeed.app/add) (you need Manage Server there), then type `/feed add` in the channel that should get the posts. [Your first feed](https://karmafeed.app/docs/start/first-feed/) walks through it.
+
+To see it running first, [join the Karmafeed Discord](https://discord.gg/4KGkUpumpK): each showcase channel follows one subreddit, and #help and #feedback are there for questions.
 
 ## Docs
 
