@@ -1,5 +1,7 @@
 // Adapted from GitNotify @ e5d8c9b by extraction (scripts/sync-kit.sh documents the kit). Functions copied unchanged except:
 // names (GitNotify → Karmafeed, its master key's name) and, in health, the tables a removed server pauses and purges.
+
+import { noticeRemoved } from "../ops";
 import { open, seal } from "./kit/crypto";
 import { bot, botAvatar } from "./kit/rest";
 import { describeWebhook } from "./kit/send";
@@ -125,6 +127,8 @@ export async function checkGuilds(env: Env, opts: { limit?: number; guildId?: st
     }
     checked++;
     if (r.status === 404 || r.status === 403) {
+      // Before markRemoved, while the server's feeds still count as its own.
+      await noticeRemoved(env, guild_id);
       await markRemoved(env.DB, guild_id);
       removed.push(guild_id);
     } else if (r.ok) {

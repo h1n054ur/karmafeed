@@ -15,6 +15,8 @@ interface Secrets {
   /** The fetch service's client id and secret. */
   FETCH_ACCESS_ID: string;
   FETCH_ACCESS_SECRET: string;
+  /** The operator channel's webhook: install, removal and daily digest cards (ops.ts). */
+  OPS_WEBHOOK_URL: string;
 }
 interface Env extends Secrets {}
 declare namespace Cloudflare {

@@ -64,6 +64,7 @@ The hosted Karmafeed is deployed from our own repository, which this one follows
 | `ADMIN_TOKEN` | bearer token for `/admin/*` |
 | `FETCH_URL` | the fetch service's address, where Reddit is read |
 | `FETCH_ACCESS_ID`, `FETCH_ACCESS_SECRET` | the fetch service's client id and secret |
+| `OPS_WEBHOOK_URL` | optional: a private channel's webhook for the operator's install, removal and daily digest cards (`POST /admin/ops/webhook` makes one) |
 | `STREAMABLE_EMAIL`, `STREAMABLE_PASSWORD` | the free Streamable account that hosts videos Reddit didn't package (also in `~/.config/karmafeed/`) |
 
 Set them as encrypted secrets (`printf '%s' '<value>' | bunx wrangler secret put <NAME>`), never plain-text variables, because a Git deploy wipes dashboard-only variables.

@@ -2,7 +2,7 @@
 import Legal from "../layouts/Legal.astro";
 ---
 
-<Legal title="Privacy Policy" description="What Karmafeed stores, why, and how long it keeps it." updated="3 December 2026">
+<Legal title="Privacy Policy" description="What Karmafeed stores, why, and how long it keeps it." updated="7 December 2026">
   <p>
     Karmafeed is built to know as little as possible. It never reads your server's messages: it has no gateway connection and no message content access. It
     only sees the slash commands you send it, and Discord signs every one before Karmafeed reads it.
@@ -10,7 +10,7 @@ import Legal from "../layouts/Legal.astro";
 
   <h2>What we store</h2>
   <ul>
-    <li><strong>Servers:</strong> the server ID, when Karmafeed was added or removed, the Discord user ID of whoever added it, and the server's upload size limit.</li>
+    <li><strong>Servers:</strong> the server ID, when Karmafeed was added or removed, the Discord user ID of whoever added it, and the server's upload size limit. When Karmafeed is added, its operator gets a private notice with the server's name and member count, which is not stored.</li>
     <li><strong>Feeds:</strong> which subreddits each channel follows, the channel ID, its filters (such as NSFW allowed), and the Discord user ID of whoever added the feed.</li>
     <li><strong>Webhooks:</strong> the webhook Karmafeed creates in each feed channel to post with. Its URL is encrypted before it is stored.</li>
     <li><strong>Delivery records:</strong> the IDs of posts already seen and of messages already sent, so nothing is posted twice.</li>

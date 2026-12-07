@@ -15,6 +15,7 @@ import { crosspostOriginId, resolveCrosspost } from "./reddit/crosspost";
 import { redditGet, redditIdsUrl, redditNewUrl } from "./reddit/reddit";
 import { type Post, subredditKey } from "./reddit/types";
 import { REDDIT_REQUESTS_PER_TICK, redditLimit, updateRate } from "./scheduling";
+import { countRequests } from "./stats";
 
 /**
  * The minute poll: overdue bundles, each read from Reddit first (one request for the whole bundle, `r/a+b+c/new`,
@@ -111,6 +112,7 @@ export async function poll(env: Env, now = Date.now()): Promise<PollResult> {
     total.sent += r.sent;
     total.bundle ??= r.bundle;
   }
+  await countRequests(env.DB, { reddit: total.reddit!, arctic: total.arctic! }, now);
   return total;
 }
 

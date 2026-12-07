@@ -1,5 +1,7 @@
-// Adapted from GitNotify src/discord/events.ts @ e5d8c9b: unchanged except the repair job it queues and import paths.
+// Adapted from GitNotify src/discord/events.ts @ e5d8c9b: unchanged except the repair job it queues, the
+// operator notice (ops.ts) and import paths.
 import type { Context } from "hono";
+import { noticeInstalled } from "../ops";
 import type { WorkJob } from "../work";
 import { verifyInteraction } from "./kit/verify";
 import { audit, reactivate } from "./store";
@@ -73,6 +75,8 @@ export async function handleEvents(c: Context<{ Bindings: Env }>) {
           contentType: "json",
         },
       );
+    // After the answer: Discord wants the event acknowledged within three seconds.
+    c.executionCtx.waitUntil(noticeInstalled(c.env, data.guild.id, back, now));
     console.log({ msg: "discord-event", event: kind, guild: data.guild.id, outcome: "installed" });
   } else {
     console.log({ msg: "discord-event", event: kind ?? "?", outcome: "noted" });

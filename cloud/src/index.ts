@@ -5,6 +5,7 @@ import { handleEvents } from "./discord/events";
 import { handleInteraction } from "./discord/interactions";
 import { checkGuilds, purgeRemoved } from "./discord/store";
 import { purge } from "./feeds";
+import { digest } from "./ops";
 import { poll } from "./poll";
 import { handleWork, type WorkJob } from "./work";
 
@@ -40,8 +41,8 @@ export default {
     ctx.waitUntil(
       controller.cron === POLL_CRON
         ? poll(env).then(() => undefined)
-        : Promise.all([purge(env.DB), checkGuilds(env).then(() => purgeRemoved(env.DB))]).then(
-            () => undefined,
+        : Promise.all([purge(env.DB), checkGuilds(env).then(() => purgeRemoved(env.DB))]).then(() =>
+            digest(env),
           ),
     ),
 } satisfies ExportedHandler<Env, WorkJob>;

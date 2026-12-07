@@ -1,9 +1,10 @@
 import { Hono } from "hono";
 import { BOT_PERMISSIONS, COMMANDS, installUrl } from "./discord/commands";
 import { sameSecret } from "./discord/guards";
-import { bot } from "./discord/kit/rest";
+import { bot, botAvatar } from "./discord/kit/rest";
 import { checkGuilds, webhookUrl } from "./discord/store";
 import { deliver } from "./guild-do";
+import { digest, noticeInstalled, noticeRemoved } from "./ops";
 import { type PostJob, poll, resolveCrossposts } from "./poll";
 import type { Post } from "./reddit/types";
 
@@ -147,3 +148,32 @@ admin.post("/test-post", async (c) => {
 
 /** Checks which servers still have the bot (the daily cron does a batch). */
 admin.post("/health", async (c) => c.json(await checkGuilds(c.env, { limit: 100 })));
+
+/**
+ * Makes the operator channel's webhook through the bot and returns its URL, for the OPS_WEBHOOK_URL secret. The
+ * channel is named in the request, so its id never lands in the repository.
+ */
+admin.post("/ops/webhook", async (c) => {
+  const { channelId } = await c.req.json<{ channelId?: string }>().catch(() => ({ channelId: undefined }));
+  if (!channelId || !/^\d{17,20}$/.test(channelId)) return c.json({ error: "channelId required" }, 400);
+  const avatar = await botAvatar(c.env);
+  const r = await bot(c.env, "POST", `/channels/${channelId}/webhooks`, {
+    name: "Karmafeed ops",
+    ...(avatar ? { avatar } : {}),
+  });
+  if (!r.ok || typeof r.data?.id !== "string" || typeof r.data?.token !== "string")
+    return c.json({ error: "Discord refused the webhook", status: r.status }, 502);
+  return c.json({ url: `https://discord.com/api/webhooks/${r.data.id}/${r.data.token}` });
+});
+
+/** Sends the operator cards now: a digest, and with a server id, its install and removal cards (nothing changes). */
+admin.post("/ops/preview", async (c) => {
+  const { guildId } = await c.req.json<{ guildId?: string }>().catch(() => ({ guildId: undefined }));
+  if (!c.env.OPS_WEBHOOK_URL) return c.json({ error: "OPS_WEBHOOK_URL is not set" }, 400);
+  if (guildId && /^\d{17,20}$/.test(guildId)) {
+    await noticeInstalled(c.env, guildId, false);
+    await noticeRemoved(c.env, guildId);
+  }
+  await digest(c.env);
+  return c.json({ ok: true });
+});
